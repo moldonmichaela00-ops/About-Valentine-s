@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Escape Mode ⟵ (o_O)</title>
+<style>
+body {
+    margin: 0; padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #ffcce6, #ffe6f0);
+    text-align: center; overflow-x: hidden; color: black;
+}
+.container, .finalContainer {
+    padding: 30px;
+    animation: fadeIn 1.3s ease-in-out;
+    position: relative;
+}
+.card {
+    background: white; padding: 25px; border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    max-width: 400px; margin: auto; position: relative; overflow: hidden;
+}
+img {
+    width: 100%; border-radius: 15px; margin-bottom: 15px;
+    transition: 0.5s ease-in-out;
+}
+button {
+    padding: 12px 25px; font-size: 16px; border-radius: 25px;
+    border: none; margin: 10px; cursor: pointer; transition: 0.5s;
+}
+#hindiBtn { background: black; color: white; }
+#noBtn { background: #444; color: white; }
+#exitBtn { background: #cc0066; color: white; }
+button:hover { transform: scale(1.1); }
+button:disabled { opacity: 0.5; cursor: default; }
+#message { margin-top: 20px; font-weight: bold; min-height: 40px; color: #cc0066; }
+#hiHeading, #questionText { transition: 0.5s ease-in-out; }
+.finalContainer { display: none; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+.heart {
+    position: absolute; font-size: 24px; color: #ff0066;
+    animation: floatUp linear; pointer-events: none;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <div class="card">
+        <img id="valImg" src="https://uploads.onecompiler.io/44df857b6/44dfdh48b/Messenger_creation_6796B841-05F7-4859-8D7E-F26CB9B6BC44.jpeg" alt="Our Photo">
+        <h2 id="hiHeading">ʜɪ ʟᴏᴠᴇʏʏʏ ᴋᴏᴏᴏ!</h2>
+        <p id="questionText">𝗪𝗶𝗹𝗹 𝘆𝗼𝘂 𝗮𝘀𝗸 𝗺𝗲 𝘁𝗼 𝗯𝗲 𝘆𝗼𝘂𝗿 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗲 this 𝗙𝗲𝗯 14?𝗵𝗶𝗵𝗶</p>
+        <button id="hindiBtn" onclick="hindi()">HINDI</button>
+        <button id="noBtn" onclick="no()">NO</button>
+        <div id="message"></div>
+    </div>
+</div>
+
+<div class="finalContainer" id="finalContainer">
+    <div class="card">
+        <h2>HAPPY VALENTINE'S DAY</h2>
+        <p>ILOVEYOU MY ALWAYS, IN ALL WAYS ♡</p>
+        <button id="exitBtn" onclick="exitGame()">Exit</button>
+    </div>
+</div>
+
+<script>
+let stepH = 0, stepN = 0;
+
+// NO sequence
+const noImages = [
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/att.ew0iKZ31a4llQ09Jqf0ba3ylRFKuUgggXXfvXa_WAfc.jpg.jpeg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/IMG_20260205_132902.jpg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/Messenger_creation_BCF9F57D-036F-481F-9111-1CBBD4208E59.jpeg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/Messenger_creation_DD8BC552-6BFB-48AC-A3A9-A884BFA61116.jpeg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/Messenger_creation_6E708D16-805C-4875-BE23-0F2CC16B46D3.jpeg",
+];
+const noMessages = [
+  "IHH, AYAW!", "AYAWWW NGANIII!", "INULIT PA TALAGA!",
+  "ILOVEEEYOUUU hihihi (づ￣ ³￣)づ", "Wala kang choice, click mo yan"
+];
+
+// HINDI sequence
+const hindiImages = [
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/IMG_20260102_153440.jpg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/Messenger_creation_5AC65CFF-4781-48CC-8A24-D63DC6C85C3F.jpeg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/att.oorztvKqzEzhyv5SFcmQHOj8WYsCRaSqdWswiX6kdWQ.jpg.jpeg",
+  "https://uploads.onecompiler.io/44df857b6/44dfdh48b/Messenger_creation_6B5E1C6D-CD2F-4E57-9AF7-D1ED1AF9B2D9.jpeg",
+];
+const hindiMessages = [
+  "Sure kana be? :)) Think again.", "Galengggggg (⁠◕⁠દ⁠◕⁠)",
+  "ULITIN MO ULIT, DALIII!", "MAHAL PA RIN KITA KAHIT DI MOKO NIYAYA (☞ﾟ∀ﾟ)☞"
+];
+
+function hideHiText() {
+    document.getElementById("hiHeading").style.display = "none";
+    document.getElementById("questionText").style.display = "none";
+}
+
+// NO button click
+function no() {
+    hideHiText();
+    document.getElementById("hindiBtn").style.display = "none";
+    document.getElementById("hindiBtn").disabled = true;
+
+    const img = document.getElementById("valImg");
+    const msg = document.getElementById("message");
+
+    if(stepN < noImages.length) {
+        img.src = noImages[stepN];
+        msg.innerHTML = noMessages[stepN];
+        stepN++;
+        // Last NO click
+        if(stepN === noImages.length) {
+            document.getElementById("hindiBtn").style.display = "inline-block";
+            document.getElementById("hindiBtn").disabled = false;
+            document.getElementById("noBtn").style.display = "none";
+        }
+    }
+}
+
+// HINDI button click
+function hindi() {
+    hideHiText();
+    document.getElementById("noBtn").style.display = "none";
+    document.getElementById("noBtn").disabled = true;
+
+    const img = document.getElementById("valImg");
+    const msg = document.getElementById("message");
+
+    if(stepH < hindiImages.length) {
+        img.src = hindiImages[stepH];
+        msg.innerHTML = hindiMessages[stepH];
+        stepH++;
+    } else {
+        showFinalContainer();
+    }
+}
+
+// Final container with floating hearts
+function showFinalContainer() {
+    document.getElementById("mainContainer").style.display = "none";
+    const final = document.getElementById("finalContainer");
+    final.style.display = "block";
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "♥️";
+        heart.style.left = Math.random() * 90 + "%";
+        heart.style.fontSize = (16 + Math.random() * 24) + "px";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        final.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 500);
+}
+
+function exitGame() {
+    alert("PAAWAT KA LOVEE, EXIT NA NGA E PININDOT PA, TSK!!");
+}
+</script>
+
+</body>
+</html>
